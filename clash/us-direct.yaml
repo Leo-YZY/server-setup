@@ -1,0 +1,20 @@
+# Clash Verge（mihomo 内核）本地配置：国内直连，国外经 Tailscale 走 us-direct。
+# 使用前：Tailscale 已连接且 Exit node = None；把 server 改成 us-direct 当前的 Tailscale IP。
+mixed-port: 7897
+mode: rule
+proxies:
+  - name: us-direct
+    type: socks5
+    server: 100.120.37.126   # us-direct 的 Tailscale IP（换服务器/重建节点后要改）
+    port: 1080
+rules:
+  # Tailscale 自身必须直连，否则和 Clash 互相卡死
+  - DOMAIN-SUFFIX,tailscale.com,DIRECT
+  - DOMAIN-SUFFIX,tailscale.io,DIRECT
+  - IP-CIDR,100.64.0.0/10,DIRECT,no-resolve
+  - DOMAIN-SUFFIX,ts.net,DIRECT
+  # 国内直连，国外走服务器
+  - GEOSITE,cn,DIRECT
+  - GEOSITE,geolocation-!cn,us-direct
+  - GEOIP,CN,DIRECT
+  - MATCH,us-direct

@@ -1,0 +1,6 @@
+# 永远不要提交凭据
+*.env
+.env*
+secrets*
+*.key
+*.pem
